@@ -94,7 +94,12 @@
             </xsl:attribute>
             <xsl:if test="AcquisitionMode and string-length(AcquisitionMode) &gt; 0">
                 <xsl:attribute name="AcquisitionMode">
-                    <xsl:value-of select="AcquisitionMode"/>
+                    <xsl:choose>
+                        <xsl:when test="AcquisitionMode = 'LatticeLightsheet'">SPIM</xsl:when>
+                        <xsl:otherwise>
+                            <xsl:value-of select="AcquisitionMode"/>
+                        </xsl:otherwise>
+                    </xsl:choose>
                 </xsl:attribute>
             </xsl:if>
             <xsl:apply-templates select="IlluminationType"/>
